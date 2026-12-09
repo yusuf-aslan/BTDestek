@@ -12,7 +12,7 @@
         'viewed' => session('queried_ticket')?->tracking_number,
     ]))"
     aria-live="polite"
-    class="fixed bottom-20 left-4 z-[150] flex max-h-[calc(100vh-6rem)] w-[min(24rem,calc(100vw-2rem))] flex-col gap-3 overflow-y-auto sm:left-10 min-[1880px]:bottom-10">
+    class="fixed bottom-20 left-4 z-[150] flex max-h-[calc(100vh-6rem)] w-[min(24rem,calc(100vw-2rem))] flex-col gap-3 overflow-y-auto sm:left-10">
     <template x-for="update in pending" :key="update.number">
         <div x-transition.opacity class="rounded-2xl border-2 border-slate-200 border-l-[10px] border-l-blue-600 bg-white p-4 shadow-[0_20px_45px_-12px_rgba(0,0,0,0.35)] dark:border-slate-700 dark:border-l-blue-500 dark:bg-slate-800">
             <div class="flex items-start justify-between gap-3">

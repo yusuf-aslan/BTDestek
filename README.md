@@ -107,6 +107,8 @@ Projeyi yerel ortamınızda çalıştırmak için aşağıdaki adımları izleyi
 ---
 ## 🔄 Geliştirme Süreci (Changelog)
 
+*   **v1.36 - Tüm Sayfalarda Alt Şerit:** Uzak Destek / IP alt şeridi artık her ekran boyutunda ve tüm sayfalarda (eğitim videoları, bilgi bankası dahil) aynı. Sağ alttaki kayan kartlar ve diğer sayfalardaki açılır yuvarlak buton kaldırıldı.
+
 *   **v1.35 - Uzak Destek / IP Şeridi:**
     *   **Dar Ekranlar:** Sağ alttaki Uzak Destek ve IP kartları 1880 pikselden dar ekranlarda içeriğin üstüne biniyordu. Bu ekranlarda kartlar sayfanın altında ince bir şeride dönüştü (solda TightVNC İndir/Kurulum, sağda cihaz IP adresi). Şerit kaydırırken ekranın altında sabit kalır, sayfa sonunda footer'ın üstünde durur ve onu kapatmaz. Geniş ekranlarda kartlar eskisi gibi sağ altta durur.
     *   **Bildirimler:** Talep güncelleme bildirimleri şeridin üstünde açılır.
