@@ -176,7 +176,7 @@
             @endif
 
             {{-- IP gözden kaçıyordu: telefonda sorulduğunda kolay okunsun diye mavi zeminli büyük kutu --}}
-            <div class="ml-auto shrink-0 flex items-center gap-3 rounded-2xl bg-blue-600 text-white pl-3 pr-4 py-2 shadow-[0_10px_25px_-10px_rgba(37,99,235,0.8)] ring-4 ring-blue-100 dark:ring-blue-900/50">
+            <div class="ml-auto shrink-0 flex items-center gap-3 rounded-2xl bg-blue-600 text-white pl-3 pr-4 py-2 shadow-[0_10px_25px_-10px_rgba(0,99,125,0.8)] ring-4 ring-blue-100 dark:ring-blue-900/50">
                 <span class="hidden sm:flex w-10 h-10 rounded-xl bg-white/15 items-center justify-center shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                 </span>
@@ -192,7 +192,7 @@
     <!-- Footer -->
     <footer class="{{ $settings->ip_display_position === 'fixed' ? '' : 'mt-auto' }} py-10 border-t border-slate-200 @if($settings->is_dark_mode_enabled) dark:border-slate-700 bg-white dark:bg-slate-800 @else bg-white @endif shrink-0 transition-colors duration-300">
         <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p class="text-slate-400 @if($settings->is_dark_mode_enabled) dark:text-slate-500 @endif text-xs font-medium uppercase tracking-widest">&copy; {{ date('Y') }} Hastane Bilgi İşlem Birimi <span class="ml-2 opacity-50">v1.37</span></p>
+            <p class="text-slate-400 @if($settings->is_dark_mode_enabled) dark:text-slate-500 @endif text-xs font-medium uppercase tracking-widest">&copy; {{ date('Y') }} Hastane Bilgi İşlem Birimi <span class="ml-2 opacity-50">v1.38</span></p>
             
             @if($settings->ip_display_position === 'footer')
             <div class="px-4 py-2 bg-slate-100 @if($settings->is_dark_mode_enabled) dark:bg-slate-700 rounded-full border border-slate-200 dark:border-slate-600 @else rounded-full border border-slate-200 @endif flex items-center gap-2 shrink-0">

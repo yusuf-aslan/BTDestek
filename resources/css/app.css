@@ -11,4 +11,17 @@
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Kurum rengi (#00637D). Sitedeki tüm "blue" sınıfları bu tonlarla çizilir. */
+    --color-blue-50: #edf9fe;
+    --color-blue-100: #d8f2fc;
+    --color-blue-200: #b4e3f6;
+    --color-blue-300: #86cde7;
+    --color-blue-400: #4eaccc;
+    --color-blue-500: #1688aa;
+    --color-blue-600: #00637d;
+    --color-blue-700: #00526b;
+    --color-blue-800: #004357;
+    --color-blue-900: #003545;
+    --color-blue-950: #00222e;
 }

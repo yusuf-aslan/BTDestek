@@ -107,6 +107,8 @@ Projeyi yerel ortamınızda çalıştırmak için aşağıdaki adımları izleyi
 ---
 ## 🔄 Geliştirme Süreci (Changelog)
 
+*   **v1.38 - Kurum Rengi:** Destek sitesindeki tüm mavi tonlar kurum logosunun rengine (#00637D) çevrildi. Tailwind'in blue paleti app.css'te bu renkten türetilen tonlarla yeniden tanımlandı; yönetim paneli (amber) etkilenmez.
+
 *   **v1.37 - Belirgin IP Adresi:** Alt şeritteki cihaz IP adresi mavi zeminli büyük kutuya alındı (telefonda sorulduğunda kolay okunsun). Mobilde yer açmak için Kurulum butonu gizlenir, Uzak Destek (indir) butonu kalır.
 
 *   **v1.36 - Tüm Sayfalarda Alt Şerit:** Uzak Destek / IP alt şeridi artık her ekran boyutunda ve tüm sayfalarda (eğitim videoları, bilgi bankası dahil) aynı. Sağ alttaki kayan kartlar ve diğer sayfalardaki açılır yuvarlak buton kaldırıldı.
