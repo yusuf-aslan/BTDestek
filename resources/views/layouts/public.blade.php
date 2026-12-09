@@ -166,7 +166,7 @@
                             </a>
                         @endif
                         @if(filled($remoteGuide))
-                            <a href="{{ $remoteGuide }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 px-3 py-2 text-[11px] font-bold text-slate-700 dark:text-slate-100 transition hover:bg-slate-100 dark:hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800">
+                            <a href="{{ $remoteGuide }}" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 px-3 py-2 text-[11px] font-bold text-slate-700 dark:text-slate-100 transition hover:bg-slate-100 dark:hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-800">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18s-3.332.477-4.5 1.253"></path></svg>
                                 Kurulum
                             </a>
@@ -175,14 +175,15 @@
                 </div>
             @endif
 
-            <div class="ml-auto flex items-center gap-2.5 shrink-0">
-                <div class="hidden sm:flex w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-900/30 items-center justify-center shrink-0">
-                    <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                </div>
-                <div class="flex flex-col items-end sm:items-start">
-                    <span class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.15em] sm:tracking-[0.2em] leading-none mb-1"><span class="hidden sm:inline">CİHAZ </span>IP ADRESİNİZ</span>
-                    <span class="text-base sm:text-lg font-black text-blue-700 dark:text-blue-400 leading-none tracking-tight select-all">{{ request()->ip() }}</span>
-                </div>
+            {{-- IP gözden kaçıyordu: telefonda sorulduğunda kolay okunsun diye mavi zeminli büyük kutu --}}
+            <div class="ml-auto shrink-0 flex items-center gap-3 rounded-2xl bg-blue-600 text-white pl-3 pr-4 py-2 shadow-[0_10px_25px_-10px_rgba(37,99,235,0.8)] ring-4 ring-blue-100 dark:ring-blue-900/50">
+                <span class="hidden sm:flex w-10 h-10 rounded-xl bg-white/15 items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                </span>
+                <span class="flex flex-col items-start">
+                    <span class="text-[10px] font-black uppercase tracking-[0.15em] sm:tracking-[0.2em] leading-none mb-1 text-blue-100"><span class="hidden sm:inline">CİHAZ </span>IP ADRESİNİZ</span>
+                    <span class="text-xl sm:text-3xl font-black leading-none tracking-tight tabular-nums">{{ request()->ip() }}</span>
+                </span>
             </div>
         </div>
     </div>
@@ -191,7 +192,7 @@
     <!-- Footer -->
     <footer class="{{ $settings->ip_display_position === 'fixed' ? '' : 'mt-auto' }} py-10 border-t border-slate-200 @if($settings->is_dark_mode_enabled) dark:border-slate-700 bg-white dark:bg-slate-800 @else bg-white @endif shrink-0 transition-colors duration-300">
         <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p class="text-slate-400 @if($settings->is_dark_mode_enabled) dark:text-slate-500 @endif text-xs font-medium uppercase tracking-widest">&copy; {{ date('Y') }} Hastane Bilgi İşlem Birimi <span class="ml-2 opacity-50">v1.36</span></p>
+            <p class="text-slate-400 @if($settings->is_dark_mode_enabled) dark:text-slate-500 @endif text-xs font-medium uppercase tracking-widest">&copy; {{ date('Y') }} Hastane Bilgi İşlem Birimi <span class="ml-2 opacity-50">v1.37</span></p>
             
             @if($settings->ip_display_position === 'footer')
             <div class="px-4 py-2 bg-slate-100 @if($settings->is_dark_mode_enabled) dark:bg-slate-700 rounded-full border border-slate-200 dark:border-slate-600 @else rounded-full border border-slate-200 @endif flex items-center gap-2 shrink-0">
