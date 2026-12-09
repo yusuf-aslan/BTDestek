@@ -372,7 +372,8 @@
                             </div>
                         @endif
 
-                        <form action="{{ route('tickets.store') }}" method="POST" enctype="multipart/form-data" class="p-8 space-y-6">
+                        <form action="{{ route('tickets.store') }}" method="POST" enctype="multipart/form-data" class="p-8 space-y-6"
+                              onsubmit="if (this.dataset.sending) return false; this.dataset.sending = '1'; const b = this.querySelector('button[type=submit]'); if (b) { b.disabled = true; b.style.opacity = '.6'; b.style.cursor = 'wait'; b.lastChild.textContent = ' Gönderiliyor, lütfen bekleyin…'; }">
                             @csrf
                             <div class="grid md:grid-cols-3 gap-6">
                                 <div class="space-y-2">

@@ -107,6 +107,11 @@ Projeyi yerel ortamınızda çalıştırmak için aşağıdaki adımları izleyi
 ---
 ## 🔄 Geliştirme Süreci (Changelog)
 
+*   **v1.34 - Mükerrer Talep Engeli:**
+    *   **Sunucu Kontrolü:** Aynı dahili numara ya da bilgisayardan, son 30 dakika içinde, aynı kategori, konu ve açıklamayla gelen ve henüz kapanmamış talep yeniden açılmaz; kullanıcıya mevcut talep numarası "Bu talebiniz zaten alınmıştı" mesajıyla gösterilir. Boşluk ve büyük/küçük harf farkı dikkate alınmaz.
+    *   **Eşzamanlı Gönderim:** Butona arka arkaya basılınca gelen istekler kilitle sırayla işlenir, böylece aynı anda gelen kopyalar da yakalanır.
+    *   **Form:** "Talebi Gönder" butonu ilk tıklamada kilitlenir ve "Gönderiliyor…" yazar.
+
 *   **v1.33 - Kişisel İş Listesi ve Hatırlatmalar:**
     *   **İş Listem:** Her kullanıcının yalnızca kendisinin gördüğü iş listesi (yönetici de başkasının listesini göremez). İşe başlık, ayrıntılı açıklama (zengin metin), alt adımlar, son tarih, öncelik, durum ve ilgili talep eklenebilir. Sekmeler: Yapılacaklar, Gecikenler, Bugün, Bu Hafta, Tamamlananlar.
     *   **Hatırlatmalar:** Son tarihten seçilen süre önce (bitiş anında, 15 dk, 1 saat, 3 saat, 1 gün, 3 gün, 1 hafta) ve süre geçince sağ üstteki bildirim ziline uyarı düşer. Günün ilk girişinde "bugün biten / geciken işler" özeti gelir. Panel açıkken 30 saniyelik kontrolle çalışır; ek kurulum gerekmez.

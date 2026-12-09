@@ -6,14 +6,19 @@ use App\Models\Announcement;
 use App\Models\Category;
 use App\Models\Ticket;
 use App\Models\TicketStatus;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class TicketController extends Controller
 {
     private const MAX_WATCHED_TICKETS = 30;
+
+    /** Bu süre içinde gelen aynı talep yeniden açılmaz, mevcut talep gösterilir. */
+    private const DUPLICATE_WINDOW_MINUTES = 30;
 
     public function index()
     {
@@ -71,21 +76,27 @@ class TicketController extends Controller
             'subject.max' => 'Konu başlığı çok uzun. Lütfen kısa bir başlık yazıp detayları "Detaylı Açıklama" kısmına ekleyin (Maksimum 100 karakter).',
         ]);
 
-        $trackingNumber = 'BT-' . date('Y') . '-' . strtoupper(Str::random(6));
-        
-        // Ensure uniqueness
-        while (Ticket::where('tracking_number', $trackingNumber)->exists()) {
-            $trackingNumber = 'BT-' . date('Y') . '-' . strtoupper(Str::random(6));
+        // Butona arka arkaya basılınca gelen istekler sırayla işlensin, aynı talep iki kez açılmasın
+        $lock = Cache::lock('ticket-store:'.md5($request->ip().'|'.$validated['phone_number']), 15);
+
+        try {
+            $lock->block(10);
+        } catch (LockTimeoutException) {
+            return redirect()->back()->withErrors(['error' => 'Talebiniz işleniyor, lütfen birkaç saniye bekleyip sayfayı yenileyin.'])->withInput();
         }
 
-        $ticket = Ticket::create(array_merge(
-            collect($validated)->except('attachments')->toArray(),
-            [
-                'tracking_number' => $trackingNumber,
-                'status' => 'yeni',
-                'priority' => 'orta',
-            ]
-        ));
+        try {
+            if ($existing = $this->findDuplicate($validated, $request->ip())) {
+                return $this->successResponse(
+                    $existing,
+                    "Bu talebiniz zaten alınmıştı ({$existing->tracking_number}), tekrar göndermenize gerek yok. Talebiniz sırada, en kısa sürede ilgilenilecektir."
+                );
+            }
+
+            $ticket = $this->createTicket($validated);
+        } finally {
+            $lock->release();
+        }
 
         if ($request->hasFile('attachments')) {
             foreach ($request->file('attachments') as $file) {
@@ -106,8 +117,48 @@ class TicketController extends Controller
             $successMessage .= " Öğle arası nedeniyle talebiniz {$lunchBreakEnd} itibarıyla değerlendirilmeye başlanacaktır.";
         }
 
+        return $this->successResponse($ticket, $successMessage);
+    }
+
+    /**
+     * Aynı kişinin kısa süre önce açtığı ve henüz kapanmamış aynı talep.
+     * Konu ve açıklama boşluk/büyük-küçük harf farkı gözetmeden karşılaştırılır.
+     */
+    private function findDuplicate(array $data, ?string $ip): ?Ticket
+    {
+        $normalize = fn (?string $text) => Str::lower(trim(preg_replace('/\s+/u', ' ', (string) $text)));
+
+        return Ticket::query()
+            ->where('created_at', '>=', now()->subMinutes(self::DUPLICATE_WINDOW_MINUTES))
+            ->where('category_id', $data['category_id'])
+            ->where(fn ($query) => $query->where('phone_number', $data['phone_number'])->orWhere('ip_address', $ip))
+            ->latest()
+            ->get()
+            ->first(fn (Ticket $ticket) => ! TicketStatus::isClosed($ticket->status)
+                && $normalize($ticket->subject) === $normalize($data['subject'])
+                && $normalize($ticket->description) === $normalize($data['description']));
+    }
+
+    private function createTicket(array $validated): Ticket
+    {
+        do {
+            $trackingNumber = 'BT-'.date('Y').'-'.strtoupper(Str::random(6));
+        } while (Ticket::where('tracking_number', $trackingNumber)->exists());
+
+        return Ticket::create(array_merge(
+            collect($validated)->except('attachments')->toArray(),
+            [
+                'tracking_number' => $trackingNumber,
+                'status' => 'yeni',
+                'priority' => 'orta',
+            ]
+        ));
+    }
+
+    private function successResponse(Ticket $ticket, string $message)
+    {
         return redirect()->back()->with('success_data', [
-            'message' => $successMessage,
+            'message' => $message,
             'tracking_number' => $ticket->tracking_number,
             'ticket_id' => $ticket->id,
             'copy_data' => [
@@ -116,7 +167,7 @@ class TicketController extends Controller
                 'department_room' => $ticket->department_room,
                 'phone_number' => $ticket->phone_number,
                 'category_id' => $ticket->category_id,
-            ]
+            ],
         ]);
     }
 
