@@ -107,6 +107,10 @@ Projeyi yerel ortamınızda çalıştırmak için aşağıdaki adımları izleyi
 ---
 ## 🔄 Geliştirme Süreci (Changelog)
 
+*   **v1.35 - Uzak Destek / IP Şeridi:**
+    *   **Dar Ekranlar:** Sağ alttaki Uzak Destek ve IP kartları 1880 pikselden dar ekranlarda içeriğin üstüne biniyordu. Bu ekranlarda kartlar sayfanın altında ince bir şeride dönüştü (solda TightVNC İndir/Kurulum, sağda cihaz IP adresi). Şerit kaydırırken ekranın altında sabit kalır, sayfa sonunda footer'ın üstünde durur ve onu kapatmaz. Geniş ekranlarda kartlar eskisi gibi sağ altta durur.
+    *   **Bildirimler:** Talep güncelleme bildirimleri şeridin üstünde açılır.
+
 *   **v1.34 - Mükerrer Talep Engeli:**
     *   **Sunucu Kontrolü:** Aynı dahili numara ya da bilgisayardan, son 30 dakika içinde, aynı kategori, konu ve açıklamayla gelen ve henüz kapanmamış talep yeniden açılmaz; kullanıcıya mevcut talep numarası "Bu talebiniz zaten alınmıştı" mesajıyla gösterilir. Boşluk ve büyük/küçük harf farkı dikkate alınmaz.
     *   **Eşzamanlı Gönderim:** Butona arka arkaya basılınca gelen istekler kilitle sırayla işlenir, böylece aynı anda gelen kopyalar da yakalanır.
